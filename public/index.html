@@ -1,0 +1,19 @@
+<h1>MiniTask</h1>
+
+<input id="nombre" placeholder="Escribe una tarea">
+<button onclick="registrar()">Registrar</button>
+
+<script>
+    async function registrar() {
+        const nombre = document.getElementById('nombre').value;
+
+        const respuesta = await fetch('/tareas', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ nombre })
+        });
+
+        const datos = await respuesta.json();
+        alert(datos.mensaje);
+    }
+</script>

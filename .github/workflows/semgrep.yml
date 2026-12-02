@@ -1,0 +1,12 @@
+name: Semgrep
+
+on: [push]
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    container:
+      image: semgrep/semgrep
+    steps:
+      - uses: actions/checkout@v4
+      - run: semgrep scan --config p/sql-injection --error
