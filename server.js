@@ -18,7 +18,8 @@ app.post('/tareas', async (req, res) => {
     const { nombre } = req.body;
 
     await db.query(
-        "INSERT INTO tareas (nombre) VALUES ('" + nombre + "')"
+        'INSERT INTO tareas (nombre) VALUES ($1)',
+        [nombre]    
     );
 
     res.status(201).json({ mensaje: 'Registrado' });
@@ -27,3 +28,6 @@ app.post('/tareas', async (req, res) => {
 app.listen(3000, () => {
     console.log('Servidor iniciado');
 });
+
+
+
