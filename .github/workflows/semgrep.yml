@@ -9,7 +9,4 @@ jobs:
       image: semgrep/semgrep
     steps:
       - uses: actions/checkout@v4
-      - run: semgrep scan --config p/express --error
-
-
-      
+      - run: semgrep scan --config p/javascript --config p/nodejs --error
