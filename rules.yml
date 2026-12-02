@@ -1,0 +1,6 @@
+rules:
+  - id: sql-injection
+    languages: [javascript]
+    message: Consulta SQL insegura
+    severity: ERROR
+    pattern: $DB.query($A + $B)
